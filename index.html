@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarifario.MM | Diseño multimedia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="tarifario">
+    <h1>Tarifario por tipologías de trabajos</h1>
+
+    <section class="configuracion" aria-label="Configuración del tarifario">
+      <label>Experiencia del Diseñador
+        <select id="experiencia">
+          <option value="junior">Junior</option>
+          <option value="semi">Semi Senior</option>
+          <option value="senior">Senior</option>
+        </select>
+      </label>
+      <label>Tipo de Cliente
+        <select id="cliente">
+          <option value="pequeno">Cliente C / Pequeño</option>
+          <option value="mediano">Cliente B / Mediano</option>
+          <option value="grande">Cliente A / Grande</option>
+        </select>
+      </label>
+    </section>
+
+<div class="page-layout">
+    <aside class="sidebar">
+      <div class="tarjeta-cotizacion">
+        <span class="cotizacion-etiqueta">Herramienta externa</span>
+        <h2>Plantilla de cotización</h2>
+        <div class="contenido">
+          <p>Creá cotizaciones y estimados en línea de forma fácil y rápida.</p>
+          <a href="https://www.briskinvoicing.com/es/quotes.html?kw=plantilla%20presupuesto&m=&d=c&c=690684465321&ag=159617553995&gad_source=5&gad_campaignid=21018416834&gclid=CjwKCAjwotzWBhBFEiwA1JhPoDEGUqNQp-wK9GOgMEzFoXLjj85J9pG9RLFQzsINkojv81GQQkStoRoCjZEQAvD_BwE"
+             class="boton-flecha" target="_blank" rel="noopener noreferrer" aria-label="Abrir plantilla de cotización">↗</a>
+        </div>
+        <div class="pie-tarjeta">
+          <span class="icono-info">ⓘ</span>
+          <span class="marca">Brisk Invoicing</span>
+        </div>
+      </div>
+    </aside>
+
+    <section id="categorias" class="categorias" aria-label="Servicios disponibles"></section>
+    <p class="aclaracion">Los importes son estimativos y se calculan según las horas seleccionadas, el nivel de experiencia, el tipo de cliente y el factor propio de cada servicio.</p>
+    <footer>Tarifario<span>.</span>MM · Diseño multimedia · 2026</footer>
+  </main>
+
+  <script>
+    // Tarifas base por hora según el nivel de experiencia
+    const tarifas = {
+      junior: 15000,
+      semi: 25000,
+      senior: 35000
+    };
+
+    // Multiplicadores según el tipo de cliente
+    const multiplicadoresCliente = {
+      pequeno: 1,
+      mediano: 1.2,
+      grande: 1.5
+    };
+
+    // Cada servicio tiene sus propias horas, límites (min/max) y factor de complejidad/valor
+    const servicios = [
+      {
+        categoria: 'Diseño para redes',
+        items: [
+          {
+            nombre: 'Piezas gráficas para redes sociales',
+            descripcion: 'Creación de placa estática o carrusel adaptado a formatos digitales, con jerarquía visual y una instancia de corrección.',
+            horas: 3, min: 1, max: 20, factor: 1
+          },
+          {
+            nombre: 'Diseño de reels o videos',
+            descripcion: '',
+            horas: 1, min: 1, max: 10, factor: 1
+          }
+        ]
+      },
+      {
+  categoria: 'Animación',
+  items: [
+    {
+      nombre: 'Motion graphics en After Effects',
+      descripcion: 'Pieza audiovisual de 10 a 15 segundos con movimiento de tipografía, vectores y transiciones dinámicas.',
+      horas: 8,min: 2,max: 40, factor: 1.2
+    },
+    {
+      nombre: 'Animación 3D',
+      descripcion: 'Animación de un objeto o personaje en 3D con texturizado y renderizado básico, duración de 10 a 15 segundos.',
+      horas: 12, min: 3,max: 50,factor: 1.3
+    },
+    {
+      nombre:'Animacion de logo',
+      descripcion: ' Revelado animado de logotipo o marca de 3 a 8 segundos, ideal para aperturas, cierres o firmas digitales.',
+      horas:5,min:6,max:10,factor:1.1
+    },
+  ]
+},
+      {
+        categoria: 'Diseño editorial',
+        items: [
+          {
+            nombre: 'Maquetación de publicaciones',
+            descripcion: 'Diagramación de catálogos, revistas o folletos multipágina, cuidando retículas, márgenes y preparación para imprenta.',
+            horas: 20, min: 5, max: 40, factor: 1.15
+          }
+        ]
+      },
+      {
+        categoria: 'Diseño de identidad visual',
+        items: [
+          {
+            nombre: 'Construcción de marca',
+            descripcion: 'Desarrollo de isologotipo, sistema cromático, selección tipográfica y normas básicas de aplicación.',
+            horas: 24, min: 6, max: 50, factor: 1.3
+          }
+        ]
+      },
+      {
+        categoria: 'Diseño digital',
+        items: [
+          {
+            nombre: 'Diseño de páginas web',
+            descripcion: 'Arquitectura de información y estética visual para un sitio responsivo de hasta 5 vistas (escritorio y móvil).',
+            horas: 20, min: 5, max: 80, factor: 1.25
+          },
+          {
+            nombre: 'Diseño APP UI (interfaz de usuario)',
+            descripcion: 'Diseño de interfaz, selección y distribución de los elementos. Hasta 5 pantallas (vertical/apaisada de c/u) para un sistema operativo.',
+            horas: 24, min: 5, max: 80, factor: 1.3
+          },
+          {
+            nombre: 'Prototipado UI en Figma',
+            descripcion: 'Estructuración de una landing page interactiva con sistema de componentes y flujo navegable básico.',
+            horas: 16, min: 4, max: 60, factor: 1.15
+          },
+        
+        ]
+      }
+    ];
+
+    const formatoPrecio = valor => new Intl.NumberFormat('es-AR', {
+      style: 'currency', currency: 'ARS', maximumFractionDigits: 0
+    }).format(valor);
+
+    const contenedor = document.getElementById('categorias');
+    const experiencia = document.getElementById('experiencia');
+    const cliente = document.getElementById('cliente');
+
+    function calcularImporte(servicio, valorHoras) {
+      const tarifaHora = tarifas[experiencia.value];
+      const coeficienteCliente = multiplicadoresCliente[cliente.value];
+      const factorServicio = servicio.factor ?? 1;
+      return Math.round(valorHoras * tarifaHora * coeficienteCliente * factorServicio);
+    }
+
+    function actualizarPrecio(servicio, precio, horas, valorHoras) {
+      horas.textContent = valorHoras;
+      precio.textContent = formatoPrecio(calcularImporte(servicio, valorHoras));
+    }
+
+    function actualizarTodosLosPrecios() {
+      servicios.forEach((grupo, indice) => grupo.items.forEach((servicio, itemIndice) => {
+        const slider = document.getElementById(`horas-${indice}-${itemIndice}`);
+        const horas = document.getElementById(`valor-${indice}-${itemIndice}`);
+        const precio = document.getElementById(`precio-${indice}-${itemIndice}`);
+        actualizarPrecio(servicio, precio, horas, Number(slider.value));
+      }));
+    }
+
+    function renderizar() {
+      contenedor.innerHTML = servicios.map((grupo, indice) => `
+        <details class="categoria" ${indice === 0 ? 'open' : ''}>
+          <summary class="categoria-titulo"><span class="flecha">›</span>${grupo.categoria}</summary>
+          <div class="servicios">
+            ${grupo.items.map((servicio, itemIndice) => `
+              <details class="servicio" ${indice === 0 && itemIndice === 0 ? 'open' : ''}>
+                <summary><span class="flecha">›</span>${servicio.nombre}</summary>
+                <div class="detalle-servicio">
+                  <p>${servicio.descripcion}</p>
+                  <div class="control-precio">
+                    <div class="control-horas">
+                      <label for="horas-${indice}-${itemIndice}">Cantidad de Horas</label>
+                      <output id="valor-${indice}-${itemIndice}" class="numero-horas">${servicio.horas}</output>
+                      <input id="horas-${indice}-${itemIndice}" type="range" min="${servicio.min}" max="${servicio.max}" value="${servicio.horas}" step="1">
+                      <div class="limites"><span>${servicio.min}</span><span>${Math.round((servicio.min + servicio.max) / 2)}</span><span>${servicio.max}</span></div>
+                    </div>
+                    <div class="valor-sugerido">
+                      <span>Valor sugerido</span>
+                      <strong id="precio-${indice}-${itemIndice}">${formatoPrecio(calcularImporte(servicio, servicio.horas))}</strong>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            `).join('')}
+          </div>
+        </details>
+      `).join('');
+
+      servicios.forEach((grupo, indice) => grupo.items.forEach((servicio, itemIndice) => {
+        const slider = document.getElementById(`horas-${indice}-${itemIndice}`);
+        const horas = document.getElementById(`valor-${indice}-${itemIndice}`);
+        const precio = document.getElementById(`precio-${indice}-${itemIndice}`);
+        slider.addEventListener('input', () => actualizarPrecio(servicio, precio, horas, Number(slider.value)));
+      }));
+    }
+
+    experiencia.addEventListener('change', actualizarTodosLosPrecios);
+    cliente.addEventListener('change', actualizarTodosLosPrecios);
+
+    renderizar();
+  </script>
+</body>
+</html>

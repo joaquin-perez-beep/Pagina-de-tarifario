@@ -1,0 +1,439 @@
+:root {
+  --fondo: #f1f8ed;
+  --texto: #3f4240;
+  --suave: #6b6d66;
+  --blanco: #ffffff;
+  --azul: #2b5db0;
+  --rojo: #cf1734;
+  --linea: #dce9df;
+  --sombra: 0 12px 35px rgba(32, 33, 31, .08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+/* Tarjeta fija en el borde izquierdo sin mover ni tapar el tarifario */
+.tarjeta-cotizacion {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 20;
+  width: 270px;
+  padding: 22px;
+  border: 1px solid #dce5f5;
+  border-radius: 18px;
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.cotizacion-etiqueta {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--azul);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.tarjeta-cotizacion h2 {
+  margin: 0 0 16px;
+  color: var(--azul);
+  font-size: 1.75rem;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.contenido {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contenido p {
+  flex: 1;
+  margin: 0;
+  color: var(--suave);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.boton-flecha {
+  display: flex;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--azul);
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 1.7rem;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.boton-flecha:hover {
+  background: #f8a60d;
+  transform: translateY(-2px);
+}
+
+.pie-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f5;
+  font-size: .8rem;
+}
+
+.icono-info { color: #00a7d3; }
+.pie-tarjeta .marca { color: #858a94; }
+
+/* Tarifario centrado como en tu captura */
+.tarifario {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: 0 4px;
+}
+
+h1 {
+  margin: 0 0 32px;
+  color: #b71932;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.configuracion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 30px 8px;
+}
+
+.configuracion label {
+  display: grid;
+  gap: 6px;
+  color: var(--rojo);
+  font-size: .9rem;
+}
+
+select {
+  min-width: 176px;
+  height: 41px;
+  padding: 7px 34px 7px 10px;
+  border: 1.5px solid var(--rojo);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rojo);
+  font: 700 1rem Arial, sans-serif;
+}
+
+.categorias { margin-top: 8px; }
+.categoria { border-bottom: 1px solid #b8d2dc; }
+
+.categoria-titulo,
+.servicio > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 5px 12px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+}
+
+summary::-webkit-details-marker { display: none; }
+.categoria-titulo { color: var(--rojo); }
+.categoria > .categoria-titulo .flecha { background: var(--rojo); }
+
+.flecha {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #4d5b58;
+  color: var(--blanco);
+  font-size: 17px;
+  line-height: 12px;
+  transform: rotate(0deg);
+}
+
+details[open] > summary .flecha { transform: rotate(90deg); }
+.servicio > summary { color: var(--texto); border-bottom: 1px solid var(--linea); }
+.servicios { padding-left: 17px; }
+.detalle-servicio { padding: 8px 18px 20px 21px; }
+
+.detalle-servicio p {
+  margin: 2px 0 14px;
+  color: #555b57;
+  font-size: .9rem;
+}
+
+.control-precio {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(170px, .45fr);
+  gap: 36px;
+  align-items: start;
+  max-width: 650px;
+}
+
+.control-horas > label,
+.valor-sugerido > span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--rojo);
+  font-size: .9rem;
+}
+
+.numero-horas {
+  display: block;
+  margin: 0 0 2px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--rojo);
+  cursor: pointer;
+}
+
+.limites {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 4px 0;
+  color: #8a928d;
+  font-size: .72rem;
+}
+
+.valor-sugerido strong {
+  display: block;
+  color: #424541;
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.aclaracion {
+  margin: 22px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid #b8d2dc;
+  color: #68716b;
+  font-size: .82rem;
+}
+
+footer {
+  margin-top: 26px;
+  padding: 14px 0;
+  border-top: 1px solid var(--linea);
+  color: #7a817b;
+  font-size: .8rem;
+}
+
+footer span { color: var(--rojo); }
+
+/* Si la pantalla es más chica, la tarjeta pasa arriba para no tapar el tarifario */
+@media (max-width: 1520px) {
+  .tarjeta-cotizacion {
+    position: static;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto 24px;
+  }
+}
+
+@media (max-width: 620px) {
+  body { padding: 18px 12px; }
+  h1 { font-size: 1.18rem; margin-bottom: 24px; }
+  .configuracion { margin-left: 0; }
+  .configuracion label, .configuracion select { width: 100%; }
+  .control-precio { grid-template-columns: 1fr; gap: 14px; }
+  .detalle-servicio { padding-left: 12px; padding-right: 8px; }
+  .valor-sugerido strong { font-size: 1.5rem; }
+}
+
+:root {
+  --fondo: #f1f8ed;
+  --texto: #3f4240;
+  --rojo: #cf1734;
+  --azul: #3181cf;
+  --linea: #dce9df;
+  --gris: #a7aaa5;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+.tarifario {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: 0 4px;
+}
+h1 {
+  margin: 0 0 32px;
+  color: #b71932;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.configuracion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 30px 8px;
+}
+.configuracion label {
+  display: grid;
+  gap: 6px;
+  color: var(--rojo);
+  font-size: .9rem;
+}
+select {
+  min-width: 176px;
+  height: 41px;
+  padding: 7px 34px 7px 10px;
+  border: 1.5px solid var(--rojo);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rojo);
+  font: 700 1rem Arial, sans-serif;
+}
+.categorias { margin-top: 8px; }
+.categoria { border-bottom: 1px solid #b8d2dc; }
+.categoria-titulo,
+.servicio > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 5px 12px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+}
+summary::-webkit-details-marker { display: none; }
+.categoria-titulo { color: var(--rojo); }
+.categoria > .categoria-titulo .flecha { background: var(--rojo); }
+.flecha {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #4d5b58;
+  color: white;
+  font-size: 17px;
+  line-height: 12px;
+  transform: rotate(0deg);
+}
+details[open] > summary .flecha { transform: rotate(90deg); }
+.servicio > summary { color: var(--texto); border-bottom: 1px solid var(--linea); }
+.servicios { padding-left: 17px; }
+.detalle-servicio { padding: 8px 18px 20px 21px; }
+.detalle-servicio p {
+  margin: 2px 0 14px;
+  color: #555b57;
+  font-size: .9rem;
+}
+.control-precio {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(170px, .45fr);
+  gap: 36px;
+  align-items: start;
+  max-width: 650px;
+}
+.control-horas > label,
+.valor-sugerido > span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--rojo);
+  font-size: .9rem;
+}
+.numero-horas {
+  display: block;
+  margin: 0 0 2px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--rojo);
+  cursor: pointer;
+}
+.limites {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 4px 0;
+  color: #8a928d;
+  font-size: .72rem;
+}
+.valor-sugerido strong {
+  display: block;
+  color: #424541;
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  font-style: italic;
+  white-space: nowrap;
+}
+.aclaracion {
+  margin: 22px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid #b8d2dc;
+  color: #68716b;
+  font-size: .82rem;
+}
+footer {
+  margin-top: 26px;
+  padding: 14px 0;
+  border-top: 1px solid var(--linea);
+  color: #7a817b;
+  font-size: .8rem;
+}
+footer span { color: var(--rojo); }
+
+@media (max-width: 620px) {
+  body { padding: 18px 12px; }
+  h1 { font-size: 1.18rem; margin-bottom: 24px; }
+  .configuracion { margin-left: 0; }
+  .configuracion label, .configuracion select { width: 100%; }
+  .control-precio { grid-template-columns: 1fr; gap: 14px; }
+  .detalle-servicio { padding-left: 12px; padding-right: 8px; }
+  .valor-sugerido strong { font-size: 1.5rem; }
+}
